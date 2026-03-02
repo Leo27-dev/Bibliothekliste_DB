@@ -19,9 +19,8 @@
  */
 declare(strict_types=1);
 
-function a() {
-  echo "x";
-}
+
+
 function isDuplicateBook(mysqli $db_link, string $titel, string $isbn, ?int $excludeId = null): bool {
     $sql = "SELECT COUNT(*) as cnt FROM buecher WHERE titel = ? AND isbn = ?";
     if ($excludeId !== null) {
@@ -36,7 +35,6 @@ function isDuplicateBook(mysqli $db_link, string $titel, string $isbn, ?int $exc
     mysqli_stmt_bind_result($stmt, $count);
     mysqli_stmt_fetch($stmt);
     mysqli_stmt_close($stmt);
-    a($count);
     return $count > 0;
 }
 
