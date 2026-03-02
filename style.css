@@ -1,0 +1,136 @@
+/**
+ * @file style.css
+ * @brief Zentrales Design-Stylesheet für das Bibliothekssystem.
+ *
+ * @details
+ * Definiert das visuelle Erscheinungsbild der Anwendung:
+ *
+ * - Farbvariablen (CSS Custom Properties)
+ * - Layout-Struktur
+ * - Tabellen-Styling
+ * - Button-Design
+ * - Suchbereich
+ * - Modal-Design
+ *
+ * Designmerkmale:
+ * - Dark-Theme Layout
+ * - Konsistente Button-Darstellung
+ * - Responsive Tabellenstruktur
+ * - Klare visuelle Trennung von Bereichen
+ *
+ * Technologien:
+ * - CSS3
+ * - Custom Properties
+ * - Flexbox
+ *
+ * @author Leo Hänsch
+ * @version 1.0
+ * @date 27.02.2026
+ */
+/* Globale Farben & Variablen */
+:root {
+    --bg: #0b1220;
+    --card: #121a2b;
+    --text: #e7eefc;
+    --muted: #a9b6d4;
+    --border: #23314f;
+    --btn-bg: #000000;
+    --btn-hover: #1a1a1a;
+    --btn-text: #ffffff;
+    --btn-radius: 20px;
+}
+
+/* Body & Layout */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+}
+
+.container {
+    max-width: 1000px;
+    margin: 32px auto; 
+    padding: 20px;
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+/* Tabellen-Styling */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    table-layout: auto; /* Erlaubt der Tabelle, sich für die Buttons zu weiten */
+}
+
+th, td {
+    border: 1px solid var(--border);
+    padding: 10px;
+    text-align: left;
+}
+
+/* Spezialzeile: Zurückgegebene Bücher */
+tr.verliehen-zurueckgegeben {
+    background-color: #d6d6d6 !important;
+    color: #000 !important;
+}
+
+/* --- FIX FÜR DIE BUTTONS NEBENEINANDER --- */
+
+/* Wir suchen alle Zellen, die Buttons enthalten könnten */
+td.action-buttons, 
+td:last-child { 
+    white-space: nowrap !important; /* VERBIETET den Zeilenumbruch in der Zelle */
+    width: 1%;                     /* Zwingt die Zelle, nur so breit wie der Inhalt zu sein */
+    min-width: 160px;               /* Gibt genug Platz für zwei Buttons */
+}
+
+/* Alle Buttons auf der Seite */
+button, 
+input[type="submit"],
+.search-form button {
+    display: inline-block !important; /* Buttons verhalten sich wie Text-Elemente nebeneinander */
+    vertical-align: middle;
+    margin: 2px 4px 2px 0;           /* Kleiner Abstand rechts und um den Button */
+    padding: 6px 14px;
+    font-size: 13px;
+    height: 32px;
+    border-radius: var(--btn-radius) !important;
+    background-color: var(--btn-bg) !important;
+    color: var(--btn-text) !important;
+    border: 1px solid var(--border) !important;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    box-sizing: border-box;
+}
+
+button:hover {
+    background-color: var(--btn-hover) !important;
+}
+
+/* Suche & Top-Bereich */
+.top-controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    align-items: center;
+}
+
+.search-form input[type="text"] {
+    padding: 8px 15px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    width: 250px;
+}
+
+/* Modals */
+dialog {
+    background-color: var(--card);
+    color: var(--text);
+    padding: 24px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+}
